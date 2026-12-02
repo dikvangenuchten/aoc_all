@@ -1,4 +1,4 @@
-use std::collections::{HashMap, BinaryHeap};
+use std::collections::{BinaryHeap, HashMap};
 
 pub fn solve_day(input_file: &str) -> (u32, u32) {
     let parsed = parse(input_file);
@@ -8,11 +8,20 @@ pub fn solve_day(input_file: &str) -> (u32, u32) {
 }
 
 pub fn part_a(input: &str) -> u32 {
-    let mut map: BinaryHeap<(u32, u32)> = input.trim().split('\n').map(|n: &str| n.parse::<u32>().unwrap()).fold(HashMap::<u32, u32>::with_capacity(1024), 
-    |mut h: HashMap::<u32, u32>, n: u32| {
-        *h.entry(n.to_owned()).or_default() += 1;
-        h
-    }).iter().map(|(k, v)| (*v, *k)).collect();
+    let mut map: BinaryHeap<(u32, u32)> = input
+        .trim()
+        .split('\n')
+        .map(|n: &str| n.parse::<u32>().unwrap())
+        .fold(
+            HashMap::<u32, u32>::with_capacity(1024),
+            |mut h: HashMap<u32, u32>, n: u32| {
+                *h.entry(n.to_owned()).or_default() += 1;
+                h
+            },
+        )
+        .iter()
+        .map(|(k, v)| (*v, *k))
+        .collect();
     let mut prod = 1;
     for _ in 0..3 {
         if let Some((_, v)) = map.pop() {
@@ -25,11 +34,20 @@ pub fn part_a(input: &str) -> u32 {
 }
 
 pub fn part_b(input: &str) -> u32 {
-    let mut map: BinaryHeap<(i32, u32)> = input.trim().split('\n').map(|n: &str| n.parse::<u32>().unwrap()).fold(HashMap::<u32, u32>::with_capacity(1024), 
-    |mut h: HashMap::<u32, u32>, n: u32| {
-        *h.entry(n.to_owned()).or_default() += 1;
-        h
-    }).iter().map(|(k, v)| (-(*v as i32), *k)).collect();
+    let mut map: BinaryHeap<(i32, u32)> = input
+        .trim()
+        .split('\n')
+        .map(|n: &str| n.parse::<u32>().unwrap())
+        .fold(
+            HashMap::<u32, u32>::with_capacity(1024),
+            |mut h: HashMap<u32, u32>, n: u32| {
+                *h.entry(n.to_owned()).or_default() += 1;
+                h
+            },
+        )
+        .iter()
+        .map(|(k, v)| (-(*v as i32), *k))
+        .collect();
     let mut prod = 1;
     for _ in 0..3 {
         if let Some((_, v)) = map.pop() {

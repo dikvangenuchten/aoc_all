@@ -1,13 +1,15 @@
 use std::fs;
 
 pub mod day_01;
+pub mod day_02;
 
 pub fn solve_days() {
     let start = std::time::Instant::now();
     println!("Solving Advent of Code 2026:");
     timeit_day(1, || day_01::solve_day(&read_day_input("01")));
+    timeit_day(2, || day_02::solve_day(&read_day_input("02")));
     let duration = start.elapsed();
-    println!("Total time: {:.2?}", duration);
+    println!("Total time: {duration:.2?}");
 }
 
 #[allow(dead_code)]
@@ -16,7 +18,7 @@ fn timeit_day<F: FnOnce() -> R, R: std::fmt::Debug>(i: u8, f: F) {
     let result = f();
     let duration = start.elapsed();
     let result_string = format!("Day {i}: {result:?}");
-    println!("{result_string:60}  (took: {:.2?})", duration);
+    println!("{result_string:60}  (took: {duration:.2?})");
 }
 
 pub fn read_day_input(day: &str) -> String {
