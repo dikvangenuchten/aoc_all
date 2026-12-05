@@ -63,17 +63,17 @@ impl FromStr for Instructions {
         if chars.len() == 3 {
             return Ok(Instructions::Append((chars[1] as u32) - 48));
         }
-        return match chars[1] {
+        match chars[1] {
             '*' => Ok(Instructions::Mul((chars[2] as u32) - 48)),
             '/' => Ok(Instructions::Div((chars[2] as u32) - 48)),
             'o' => Ok(Instructions::Oct()),
             'b' => Ok(Instructions::Bksp()),
-            a if a.is_digit(10) => Ok(Instructions::Replace(
+            a if a.is_ascii_digit() => Ok(Instructions::Replace(
                 chars[1] as u32 - 48,
                 chars[4] as u32 - 48,
             )),
             _ => Err(InvalidInstruction),
-        };
+        }
     }
 }
 
@@ -132,7 +132,7 @@ fn parse(input: &str) -> Vec<Instructions> {
     input
         .trim()
         .split(" ")
-        .map(|s| Instructions::from_str(s))
+        .map(Instructions::from_str)
         .collect::<Result<Vec<_>, _>>()
         .unwrap()
 }

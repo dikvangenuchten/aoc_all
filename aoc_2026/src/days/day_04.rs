@@ -125,7 +125,6 @@ fn parse(input: &str) -> &str {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::days::read_test_day_input;
     use rstest::rstest;
 
     #[rstest]
