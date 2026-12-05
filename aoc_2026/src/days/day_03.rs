@@ -14,9 +14,11 @@ pub fn part_a(input: &[Vec<char>]) -> u32 {
                 for (k, other_tile) in remaining.enumerate() {
                     if other_tile == &'#'
                         && let Some(bottom_line) = input.get(i + k + 1)
-                            && bottom_line[j] == '#' && bottom_line[j + k + 1] == '#' {
-                                n += 1;
-                            }
+                        && bottom_line[j] == '#'
+                        && bottom_line[j + k + 1] == '#'
+                    {
+                        n += 1;
+                    }
                 }
             }
         }
