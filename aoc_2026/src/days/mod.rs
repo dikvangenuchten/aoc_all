@@ -3,6 +3,7 @@ use std::fs;
 pub mod day_01;
 pub mod day_02;
 pub mod day_03;
+pub mod day_04;
 
 pub fn solve_days() {
     let start = std::time::Instant::now();
@@ -10,6 +11,7 @@ pub fn solve_days() {
     timeit_day(1, || day_01::solve_day(&read_day_input("01")));
     timeit_day(2, || day_02::solve_day(&read_day_input("02")));
     timeit_day(3, || day_03::solve_day(&read_day_input("03")));
+    timeit_day(4, || day_04::solve_day(&read_day_input("04")));
     let duration = start.elapsed();
     println!("Total time: {duration:.2?}");
 }
