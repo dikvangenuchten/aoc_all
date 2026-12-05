@@ -66,7 +66,7 @@ pub fn part_b(input: &str) -> u32 {
 }
 
 fn parse(input: &str) -> &str {
-    input
+    input.trim()
 }
 
 #[cfg(test)]
