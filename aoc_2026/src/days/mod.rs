@@ -6,6 +6,7 @@ pub mod day_02;
 pub mod day_03;
 pub mod day_04;
 pub mod day_05;
+pub mod day_06;
 
 pub fn solve_days() {
     let start = std::time::Instant::now();
@@ -15,6 +16,7 @@ pub fn solve_days() {
     timeit_day(3, || day_03::solve_day(&read_day_input("03")));
     timeit_day(4, || day_04::solve_day(&read_day_input("04")));
     timeit_day(5, || day_05::solve_day(&read_day_input("05")));
+    timeit_day(6, || day_06::solve_day(&read_day_input("06")));
     let duration = start.elapsed();
     println!("Total time: {duration:.2?}");
 }
@@ -55,7 +57,9 @@ fn get_day_input_if_not_exists(day: &str) -> String {
             "Failed to fetch input for day {}: HTTP {}, body: {}",
             day,
             response.status(),
-            response.text().unwrap_or_else(|_| "Failed to read body".to_string())
+            response
+                .text()
+                .unwrap_or_else(|_| "Failed to read body".to_string())
         );
     }
 }
