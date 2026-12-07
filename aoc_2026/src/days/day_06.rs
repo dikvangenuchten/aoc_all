@@ -1,5 +1,7 @@
 use std::{
-    cmp::Reverse, collections::{BinaryHeap, HashMap, HashSet, VecDeque}, str::FromStr,
+    cmp::Reverse,
+    collections::{BinaryHeap, HashMap, HashSet, VecDeque},
+    str::FromStr,
 };
 
 pub fn solve_day(input_file: &str) -> (u32, (i32, i32)) {
@@ -114,7 +116,9 @@ fn part_b(input: &[Light]) -> (i32, i32) {
         &target_node,
     );
     let mut target_coord = find_unique_point(&connection_map, &nodes, &target_node);
-    while target_coord.is_none() && let Some(node) = remaining_nodes.pop_front() {
+    while target_coord.is_none()
+        && let Some(node) = remaining_nodes.pop_front()
+    {
         if let Some(coord) = find_unique_point(&connection_map, &nodes, &node) {
             nodes.push(Node::new(node, coord));
             target_coord = find_unique_point(&connection_map, &nodes, &target_node);
@@ -174,7 +178,7 @@ fn find_unique_point(
         })
         .collect();
 
-    let (rev_distance, Node { id, coord }) = distance_nodes.pop()?;
+    let (rev_distance, Node { id: _, coord }) = distance_nodes.pop()?;
     let distance = rev_distance.0;
     let remaining_nodes = distance_nodes.drain().collect::<Vec<_>>();
 
@@ -248,7 +252,6 @@ fn parse(input: &str) -> Vec<Light> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::days::read_test_day_input;
     use rstest::{fixture, rstest};
 
     #[fixture]
