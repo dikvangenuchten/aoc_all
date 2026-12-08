@@ -8,6 +8,7 @@ pub mod day_04;
 pub mod day_05;
 pub mod day_06;
 pub mod day_07;
+pub mod day_08;
 
 pub fn solve_days() {
     let start = std::time::Instant::now();
@@ -19,6 +20,7 @@ pub fn solve_days() {
     timeit_day(5, || day_05::solve_day(&read_day_input("05")));
     timeit_day(6, || day_06::solve_day(&read_day_input("06")));
     timeit_day(7, || day_07::solve_day(&read_day_input("07")));
+    timeit_day(8, || day_08::solve_day(&read_day_input("08")));
     let duration = start.elapsed();
     println!("Total time: {duration:.2?}");
 }

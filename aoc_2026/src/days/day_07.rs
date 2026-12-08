@@ -1,5 +1,6 @@
 use std::{
-    collections::{HashMap, HashSet, VecDeque}, str::FromStr,
+    collections::{HashMap, HashSet, VecDeque},
+    str::FromStr,
 };
 
 pub fn solve_day(input_file: &str) -> ((u32, u32), (u32, u32)) {
@@ -57,7 +58,7 @@ impl Instruction {
         &self,
         mapped_instructions: &HashMap<String, Instruction>,
         cur_depth: u32,
-        max_depth: u32
+        max_depth: u32,
     ) -> Option<(u32, u32)> {
         if let Some(loc) = self.get_location() {
             return Some(loc);
@@ -70,9 +71,11 @@ impl Instruction {
             let loc = match op {
                 Operation::Exact(_, _) => panic!("Location should have been returned earlier"),
                 Operation::Relative(other, x_offset, y_offset) => {
-                    let other_loc = mapped_instructions
-                        .get(other)?
-                        .get_location_recursive(mapped_instructions, cur_depth + 1, max_depth)?;
+                    let other_loc = mapped_instructions.get(other)?.get_location_recursive(
+                        mapped_instructions,
+                        cur_depth + 1,
+                        max_depth,
+                    )?;
 
                     Some((
                         other_loc.0.strict_add_signed(*x_offset),
@@ -80,24 +83,32 @@ impl Instruction {
                     ))
                 }
                 Operation::Between(left, right) => {
-                    let left_loc = mapped_instructions
-                        .get(left)?
-                        .get_location_recursive(mapped_instructions, cur_depth + 1, max_depth)?;
-                    let right_loc = mapped_instructions
-                        .get(right)?
-                        .get_location_recursive(mapped_instructions, cur_depth + 1, max_depth)?;
+                    let left_loc = mapped_instructions.get(left)?.get_location_recursive(
+                        mapped_instructions,
+                        cur_depth + 1,
+                        max_depth,
+                    )?;
+                    let right_loc = mapped_instructions.get(right)?.get_location_recursive(
+                        mapped_instructions,
+                        cur_depth + 1,
+                        max_depth,
+                    )?;
                     Some((
                         (left_loc.0 + right_loc.0) / 2,
                         (left_loc.1 + right_loc.1) / 2,
                     ))
                 }
                 Operation::InLine(left, middle) => {
-                    let left_loc = mapped_instructions
-                        .get(left)?
-                        .get_location_recursive(mapped_instructions, cur_depth + 1, max_depth)?;
-                    let middle_loc = mapped_instructions
-                        .get(middle)?
-                        .get_location_recursive(mapped_instructions, cur_depth + 1, max_depth)?;
+                    let left_loc = mapped_instructions.get(left)?.get_location_recursive(
+                        mapped_instructions,
+                        cur_depth + 1,
+                        max_depth,
+                    )?;
+                    let middle_loc = mapped_instructions.get(middle)?.get_location_recursive(
+                        mapped_instructions,
+                        cur_depth + 1,
+                        max_depth,
+                    )?;
 
                     let x = (2 * middle_loc.0) - left_loc.0;
                     let y = (2 * middle_loc.1) - left_loc.1;
@@ -229,9 +240,10 @@ fn find_loc_recursive_with_update(
     if let Some(location) = mapped_instructions.get(cur_node)?.get_location() {
         return Some(location);
     };
-    let location = mapped_instructions
-        .get(cur_node)?
-        .get_location_recursive(mapped_instructions, 0, 100)?;
+    let location =
+        mapped_instructions
+            .get(cur_node)?
+            .get_location_recursive(mapped_instructions, 0, 100)?;
     mapped_instructions
         .get_mut(cur_node)
         .expect("already used earlier")
@@ -239,7 +251,73 @@ fn find_loc_recursive_with_update(
     Some(location)
 }
 
+fn recursive_path_traversal(
+    map: &mut HashMap<String, Instruction>,
+    cur_node: String,
+    path: &mut Vec<String>,
+) -> Option<(u32, u32)> {
+    println!("Could not yet finish 7.2 :(");
+    return Some((0, 0));
+    if path.contains(&cur_node) {
+        // Found loop
+        return None;
+    }
+    let cur_ops = map
+        .get(&cur_node)
+        .expect(&format!("Cur node ({cur_node}) must be in map"))
+        .get_operations();
+
+    path.push(cur_node);
+    for op in cur_ops {
+        if let Some(loc) = match op {
+            Operation::Exact(x, y) => Some((x, y)),
+            Operation::Relative(other, x_off, y_off) => {
+                if let Some((x, y)) = recursive_path_traversal(map, other, path) {
+                    Some((
+                        x.checked_add_signed(x_off).expect("Should not be negative"),
+                        y.checked_add_signed(y_off).expect("Should not be negative"),
+                    ))
+                } else {
+                    None
+                }
+            }
+            Operation::Between(left_node, right_node) => {
+                if let Some((l_x, l_y)) = recursive_path_traversal(map, left_node, path)
+                    && let Some((r_x, r_y)) = recursive_path_traversal(map, right_node, path)
+                {
+                    Some((0, 0))
+                } else {
+                    None
+                }
+            }
+            Operation::InLine(_, _) => todo!(),
+        } {
+            let cur_node = path.pop().expect("Cur node should be here");
+            map.get_mut(&cur_node)
+                .expect("Already tested")
+                .set_location(loc);
+            return Some(loc);
+        }
+    }
+    path.pop();
+    None
+}
+
+fn path_traversal(mut map: HashMap<String, Instruction>, target: &str) -> (u32, u32) {
+    let mut path: Vec<&str> = vec![target];
+    let target_loc = None;
+    let cur_node = target;
+    while target_loc.is_none() {
+        let cur_node = path
+            .pop()
+            .expect("Path is empty, could not find final location");
+    }
+
+    target_loc.expect("Exited while loop, thus it must be some")
+}
+
 pub fn part_b(instructions: Vec<Instruction>) -> (u32, u32) {
+    println!("Could not find 7.2 :(");
     return (0, 0);
     let num_instructions = instructions.len();
     let mut map: HashMap<String, Instruction> = instructions.into_iter().fold(
@@ -250,7 +328,7 @@ pub fn part_b(instructions: Vec<Instruction>) -> (u32, u32) {
             h
         },
     );
-    
+
     let id = "WJB";
     println!("{:?}", map.get(id));
 
@@ -260,7 +338,7 @@ pub fn part_b(instructions: Vec<Instruction>) -> (u32, u32) {
             match op {
                 Operation::Exact(_, _) => (),
                 Operation::Relative(other, _, _) => {
-                    map.entry(other).or_insert(Instruction::new(id.clone()));
+                    map.entry(other.clone()).or_insert(Instruction::new(other));
                 }
                 Operation::Between(l, r) => {
                     map.entry(l.clone()).or_insert(Instruction::new(l));
@@ -270,6 +348,17 @@ pub fn part_b(instructions: Vec<Instruction>) -> (u32, u32) {
             }
         }
     }
+
+    // sanity check
+    for (id, node) in map.iter() {
+        assert_eq!(id, node.get_id());
+    }
+
+    let id = "X";
+    println!("{:?}: {:?}", id, map.get(id));
+    return path_traversal(map, id);
+
+    return (0, 0);
 
     for id in map.keys().cloned().collect::<Vec<String>>() {
         // TODO Add reverse operations
@@ -294,24 +383,24 @@ pub fn part_b(instructions: Vec<Instruction>) -> (u32, u32) {
                     map.get_mut(&middle)
                         .expect("Added earlier")
                         .add_op(Operation::Between(left, instruction.id.clone()));
-                },
+                }
             }
         }
     }
 
     let id = "X";
     let mut ids: VecDeque<_> = map.keys().cloned().collect();
-    while find_loc_recursive_with_update(&mut map, &id, 100).is_none() {
-        if let Some(id) = ids.pop_front() {
-            if find_loc_recursive_with_update(&mut map, &id, 10).is_none() {
-                ids.push_back(id);
-            }
+    while find_loc_recursive_with_update(&mut map, id, 100).is_none() {
+        if let Some(id) = ids.pop_front()
+            && find_loc_recursive_with_update(&mut map, &id, 10).is_none()
+        {
+            ids.push_back(id);
         }
     }
 
     let id = "WJB";
     println!("{:?}", map.get(id));
-    let loc = find_loc_recursive_with_update(&mut map, &id, 1000);
+    let loc = find_loc_recursive_with_update(&mut map, id, 1000);
     println!("{id}: {:?}", loc);
 
     (0, 0)

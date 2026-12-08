@@ -104,7 +104,7 @@ fn part_b(input: &[Light]) -> (i32, i32) {
     let mut remaining_nodes: VecDeque<u32> = input
         .iter()
         .map(|l| l.id)
-        .filter(|id| !vec![1, 2, 3].contains(id))
+        .filter(|id| ![1, 2, 3].contains(id))
         .collect();
 
     let target_node = 2026;
@@ -154,10 +154,10 @@ fn find_point(
             }
         }
     }
-    if possibled_coords.len() == 0 {
+    if possibled_coords.is_empty() {
         panic!("No valid location found!")
     } else if possibled_coords.len() == 1 {
-        return Some(possibled_coords[0]);
+        Some(possibled_coords[0])
     } else {
         None
     }
@@ -204,7 +204,7 @@ fn find_unique_point(
     if possible_coord.is_none() {
         println!("Warning no valid location for node: {target_node}");
     }
-    return possible_coord;
+    possible_coord
 }
 
 fn coord_distance(coord_1: (i32, i32), coord_2: (i32, i32)) -> i32 {
