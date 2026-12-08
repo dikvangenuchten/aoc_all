@@ -1,5 +1,4 @@
 use std::{
-    collections::HashMap,
     str::{self, FromStr},
 };
 
@@ -15,9 +14,6 @@ pub struct PassParameters {
     seed: Vec<char>,
     start: usize,
     length: usize,
-    _mem: HashMap<usize, usize>,
-    _hit: usize,
-    _mis: usize,
 }
 
 const fn added_length_after_step(n: usize) -> usize {
@@ -29,15 +25,12 @@ fn find_index_binary_search(rel_idx: usize) -> usize {
     let mut r_bound = usize::MAX.isqrt();
     while l_bound < r_bound {
         let n = (l_bound + r_bound) / 2;
-        let l_range = added_length_after_step(n);
-        let r_range = added_length_after_step(n + 1);
-
-        if rel_idx < l_range {
+        if rel_idx < added_length_after_step(n) {
             r_bound = n;
-        } else if rel_idx >= r_range {
+        } else if rel_idx >= added_length_after_step(n + 1) {
             l_bound = n + 1;
         } else {
-            return n + 1;
+            return n;
         }
     }
     panic!("Should not happen");
@@ -49,9 +42,6 @@ impl PassParameters {
             seed: seed.chars().collect(),
             start,
             length,
-            _mem: HashMap::new(),
-            _hit: 0,
-            _mis: 0,
         }
     }
 
@@ -62,9 +52,9 @@ impl PassParameters {
             let rel_idx = idx - self.seed.len();
             // let remaining = idx - self.seed.len();
             let n = find_index_binary_search(rel_idx);
-            // Thus we are in block which starts at init_len + (n * n) / 2)
-            let start_block = self.seed.len() + added_length_after_step(n - 1);
-            self.get_character_at(start_block + n + n - 2 - idx)
+            // Thus we are in block which starts at init_len + (n * (n+1)) / 2)
+            let start_block = self.seed.len() + added_length_after_step(n);
+            self.get_character_at(start_block + n + n - idx)
         }
     }
 
@@ -225,7 +215,7 @@ mod tests {
         while added_length_after_step(n) <= rel_idx {
             n += 1;
         }
-        n
+        n - 1
     }
 
     #[rstest]

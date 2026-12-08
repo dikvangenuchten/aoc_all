@@ -1,6 +1,6 @@
 use criterion::{Criterion, criterion_group, criterion_main};
 
-use aoc_2026::days::{day_01, day_02, day_03, day_04, day_05, read_day_input};
+use aoc_2026::days::{day_01, day_02, day_03, day_04, day_05, day_06, day_07, day_08, read_day_input};
 use std::hint::black_box;
 
 fn benchmark_day_01(c: &mut Criterion) {
@@ -38,6 +38,27 @@ fn benchmark_day_05(c: &mut Criterion) {
     });
 }
 
+fn benchmark_day_06(c: &mut Criterion) {
+    let input = read_day_input("06");
+    c.bench_function("day_06", |b| {
+        b.iter(|| day_06::solve_day(black_box(&input)))
+    });
+}
+
+fn benchmark_day_07(c: &mut Criterion) {
+    let input = read_day_input("07");
+    c.bench_function("day_07", |b| {
+        b.iter(|| day_07::solve_day(black_box(&input)))
+    });
+}
+
+fn benchmark_day_08(c: &mut Criterion) {
+    let input = read_day_input("08");
+    c.bench_function("day_08", |b| {
+        b.iter(|| day_08::solve_day(black_box(&input)))
+    });
+}
+
 criterion_group!(
     benches,
     benchmark_day_01,
@@ -45,9 +66,9 @@ criterion_group!(
     benchmark_day_03,
     benchmark_day_04,
     benchmark_day_05,
-    // benchmark_day_06,
-    // benchmark_day_07,
-    // benchmark_day_08,
+    benchmark_day_06,
+    // benchmark_day_07, // Not finished yet
+    benchmark_day_08,
     // benchmark_day_09,
     // benchmark_day_10,
     // benchmark_day_11
